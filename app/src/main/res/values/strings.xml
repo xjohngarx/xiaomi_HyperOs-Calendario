@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calendario Widget</string>
+    <string name="widget_name">Calendario HyperOS</string>
+    <string name="widget_desc">Agenda diaria o semanal del Calendario de Xiaomi</string>
+</resources>
