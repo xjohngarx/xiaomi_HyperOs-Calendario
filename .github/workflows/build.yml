@@ -18,4 +18,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Compilar
-        run: chmod +x gradlew && ./gradlew
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CalendarioWidget-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
