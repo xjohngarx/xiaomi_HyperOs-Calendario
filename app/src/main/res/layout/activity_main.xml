@@ -256,6 +256,13 @@
                 android:text="Contenido" />
 
             <Switch
+                android:id="@+id/sw_day_upcoming"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:text="Vista diaria: si hoy queda hueco, mostrar los próximos días" />
+
+            <Switch
                 android:id="@+id/sw_past"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

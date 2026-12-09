@@ -58,6 +58,11 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("open_event", true)
         set(v) = putBool("open_event", v)
 
+    /** Vista diaria: añadir los próximos días cuando hoy queda hueco. */
+    var dayShowUpcoming: Boolean
+        get() = sp.getBoolean("day_show_upcoming", false)
+        set(v) = putBool("day_show_upcoming", v)
+
     var showHolidays: Boolean
         get() = sp.getBoolean("show_holidays", true)
         set(v) = putBool("show_holidays", v)

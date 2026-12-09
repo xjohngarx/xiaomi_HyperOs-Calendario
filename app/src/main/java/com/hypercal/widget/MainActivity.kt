@@ -55,6 +55,7 @@ class MainActivity : Activity() {
 
         bindSwitch(R.id.sw_header_toggle, prefs.headerToggles) { prefs.headerToggles = it }
         bindSwitch(R.id.sw_past, prefs.showPast) { prefs.showPast = it }
+        bindSwitch(R.id.sw_day_upcoming, prefs.dayShowUpcoming) { prefs.dayShowUpcoming = it }
         bindSwitch(R.id.sw_allday, prefs.showAllDay) { prefs.showAllDay = it }
         bindSwitch(R.id.sw_location, prefs.showLocation) { prefs.showLocation = it }
         bindSwitch(R.id.sw_open_event, prefs.openEvent) { prefs.openEvent = it }

@@ -79,6 +79,7 @@ object WidgetRenderer {
             showLocation = p.showLocation,
             rollingWeek = p.weekType == "rolling",
             is24h = android.text.format.DateFormat.is24HourFormat(ctx),
+            dayTodayOnly = !p.dayShowUpcoming,
         )
         val permission = CalendarRepo.hasPermission(ctx)
         val (from, to) = ModelBuilder.fetchRange(now, settings.rollingWeek)
@@ -107,13 +108,6 @@ object WidgetRenderer {
         val ts = p.textScale / 100f
         val alpha = p.opacity.coerceIn(0, 100) * 255 / 100
 
-        val radius = try {
-            ctx.resources.getDimension(android.R.dimen.system_app_widget_background_radius) /
-                ctx.resources.displayMetrics.density
-        } catch (_: Exception) {
-            24f
-        }.let { if (it <= 0f) 24f else it }
-
         val (accL, accD) = Pal.accentPair(
             p.accent,
             ctx.getColor(android.R.color.system_accent1_600),
@@ -128,7 +122,7 @@ object WidgetRenderer {
         fun render(pal: Pal): Pair<Bitmap, List<Zone>> {
             val bmp = Bitmap.createBitmap(ceil(wDp * s).toInt().coerceAtLeast(1), ceil(hDp * s).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
             val painter = WidgetPainter(AndroidGfx(Canvas(bmp), s), model, pal, ts, wDp, hDp)
-            painter.paint(style, radius, alpha)
+            painter.paint(style, alpha)
             return bmp to painter.zones
         }
 

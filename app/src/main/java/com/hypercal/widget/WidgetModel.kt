@@ -66,6 +66,7 @@ data class WSettings(
     val showLocation: Boolean,
     val rollingWeek: Boolean,
     val is24h: Boolean,
+    val dayTodayOnly: Boolean = true,
 )
 
 class WModel(
@@ -87,6 +88,7 @@ class WModel(
     val weekEventCount: Int,
     val showLocation: Boolean,
     val showHolidays: Boolean,
+    val dayTodayOnly: Boolean,
 )
 
 object ModelBuilder {
@@ -170,7 +172,7 @@ object ModelBuilder {
             .thenBy { it.begin }
             .thenBy { it.title }
 
-        val dayEnd = addDays(today, LOOKAHEAD_DAYS)
+        val dayEnd = if (s.dayTodayOnly) tomorrow else addDays(today, LOOKAHEAD_DAYS)
         val dayItems = base
             .filter { it.begin < dayEnd && (it.end > now || (s.showPast && it.end > today)) }
             .map { decorate(it, today) }
@@ -230,6 +232,7 @@ object ModelBuilder {
             weekEventCount = weekEventCount,
             showLocation = s.showLocation,
             showHolidays = s.showHolidays,
+            dayTodayOnly = s.dayTodayOnly,
         )
     }
 

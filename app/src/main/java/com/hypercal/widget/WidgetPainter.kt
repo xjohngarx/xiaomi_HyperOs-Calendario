@@ -40,15 +40,37 @@ class Zone(val x: Float, val y: Float, val w: Float, val h: Float, val kind: Int
     }
 }
 
+/** Desplaza todo el dibujo a la posición de la tarjeta dentro de la celda. */
+private class OffsetGfx(private val g: Gfx, private val ox: Float, private val oy: Float) : Gfx {
+    override fun measure(text: String, size: Float, weight: Int) = g.measure(text, size, weight)
+    override fun text(text: String, x: Float, baseline: Float, size: Float, weight: Int, color: Int, align: Int) =
+        g.text(text, x + ox, baseline + oy, size, weight, color, align)
+    override fun rrect(x: Float, y: Float, w: Float, h: Float, r: Float, color: Int) = g.rrect(x + ox, y + oy, w, h, r, color)
+    override fun circle(cx: Float, cy: Float, r: Float, color: Int) = g.circle(cx + ox, cy + oy, r, color)
+}
+
 class WidgetPainter(
-    private val g: Gfx,
+    base: Gfx,
     private val m: WModel,
     private val pal: Pal,
     private val ts: Float,
-    private val W: Float,
-    private val H: Float,
+    cellW: Float,
+    cellH: Float,
 ) {
+    /** Zonas táctiles en coordenadas de la celda completa. */
     val zones = ArrayList<Zone>()
+
+    // Como los widgets de HyperOS: la tarjeta no ocupa toda la celda si esta es más alta que ancha;
+    // 2×2 es cuadrada y 4×2 mide de alto la mitad del ancho. Queda alineada abajo.
+    private val W = cellW
+    private val H = when {
+        cellH / cellW in 1.0f..1.35f -> cellW
+        cellW / cellH >= 1.55f -> minOf(cellH, cellW / 2f + 4f)
+        else -> cellH
+    }
+    private val oy = cellH - H
+    private val g: Gfx = OffsetGfx(base, 0f, oy)
+    private val radius = minOf(W, H) * 0.215f
 
     private val pad = (minOf(W, H) * 0.105f).coerceIn(14f, 20f)
     private val white = 0xFFFFFFFF.toInt()
@@ -56,13 +78,21 @@ class WidgetPainter(
     private fun sp(v: Float) = v * ts
     private val rowH get() = sp(12.5f) + 4f + sp(11f) + sp(3f)
 
-    fun paint(style: String, radius: Float, bgAlpha: Int) {
+    fun paint(style: String, bgAlpha: Int) {
         val bg = (pal.bg and 0x00FFFFFF) or (bgAlpha.coerceIn(0, 255) shl 24)
         g.rrect(0f, 0f, W, H, radius, bg)
         if (!m.permission) {
             noPermission()
-            return
+        } else {
+            draw(style)
         }
+        // Pasar zonas a coordenadas de la celda
+        val local = ArrayList(zones)
+        zones.clear()
+        local.forEach { zones += Zone(it.x, it.y + oy, it.w, it.h, it.kind, it.day, it.item) }
+    }
+
+    private fun draw(style: String) {
         val wide = W / H >= 1.55f
         when {
             wide && style == Styles.DAY -> dayWide()
@@ -81,7 +111,7 @@ class WidgetPainter(
         val top = numBase + 14f
         val bottom = H - pad + 2f
         val n = rowsBottom(m.dayItems, pad, top, W - 2 * pad, bottom, 8f) { sub(it, it.dayKey != m.today, it.dayKey == m.today) }
-        if (n == 0) empty("Sin eventos próximos", W / 2f, top, bottom)
+        if (n == 0) empty(if (m.dayTodayOnly) "Hoy no hay eventos" else "Sin eventos próximos", W / 2f, top, bottom)
     }
 
     private fun compact() {
@@ -170,7 +200,7 @@ class WidgetPainter(
         val x0 = pad + colW + 14f
         val w = W - pad - x0
         val n = rowsTop(m.dayItems, x0, pad - 1f, w, H - pad + 2f, 8f) { sub(it, it.dayKey != m.today, true) }
-        if (n == 0) empty("Sin eventos próximos", x0 + w / 2f, pad, H - pad)
+        if (n == 0) empty(if (m.dayTodayOnly) "Hoy no hay eventos" else "Sin eventos próximos", x0 + w / 2f, pad, H - pad)
     }
 
     private fun weekWide() {
