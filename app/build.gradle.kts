@@ -15,7 +15,20 @@ android {
         versionName = "1.0"
     }
 
+    // Firma fija para que cada APK nuevo se instale encima del anterior.
+    signingConfigs {
+        create("fixed") {
+            storeFile = file("widget-signing.jks")
+            storePassword = "calendario-widget"
+            keyAlias = "widget"
+            keyPassword = "calendario-widget"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("fixed")
+        }
         release {
             isMinifyEnabled = false
         }
