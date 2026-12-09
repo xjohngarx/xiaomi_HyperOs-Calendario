@@ -4,6 +4,9 @@
     <color name="text_sub">#8C000000</color>
     <color name="accent">#FF3482FF</color>
     <color name="icon_bg">#FF3482FF</color>
+    <color name="w_bg">#FFFFFFFF</color>
+    <color name="w_text">#E6000000</color>
+    <color name="w_sub">#80000000</color>
 
     <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:colorAccent">@color/accent</item>

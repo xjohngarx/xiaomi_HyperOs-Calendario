@@ -14,6 +14,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.LinearLayout
+import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.SeekBar
 import android.widget.Switch
@@ -30,10 +31,8 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
         prefs = Prefs(this)
 
-        bindRadio(R.id.rg_mode, mapOf(R.id.md_day to Prefs.MODE_DAY, R.id.md_week to Prefs.MODE_WEEK), prefs.defaultMode) {
-            prefs.defaultMode = it
-            prefs.clearAllModes() // aplica la vista a todos los widgets
-        }
+        fillStyleGroup(requireViewById(R.id.rg_default), prefs.defaultStyle) { prefs.defaultStyle = it }
+
         bindRadio(R.id.rg_week, mapOf(R.id.wk_cal to "calendar", R.id.wk_roll to "rolling"), prefs.weekType) {
             prefs.weekType = it
         }
@@ -54,11 +53,14 @@ class MainActivity : Activity() {
         bindSeek(R.id.sb_opacity, R.id.tv_opacity, prefs.opacity, { "Opacidad del fondo: $it %" }) { prefs.opacity = it }
         bindSeek(R.id.sb_scale, R.id.tv_scale, prefs.textScale, { "Tamaño del texto: $it %" }) { prefs.textScale = it }
 
-        bindSwitch(R.id.sw_strip, prefs.showWeekStrip) { prefs.showWeekStrip = it }
+        bindSwitch(R.id.sw_header_toggle, prefs.headerToggles) { prefs.headerToggles = it }
         bindSwitch(R.id.sw_past, prefs.showPast) { prefs.showPast = it }
         bindSwitch(R.id.sw_allday, prefs.showAllDay) { prefs.showAllDay = it }
         bindSwitch(R.id.sw_location, prefs.showLocation) { prefs.showLocation = it }
         bindSwitch(R.id.sw_open_event, prefs.openEvent) { prefs.openEvent = it }
+        bindSwitch(R.id.sw_holidays, prefs.showHolidays) { prefs.showHolidays = it }
+        bindSwitch(R.id.sw_capital, prefs.madridCapital) { prefs.madridCapital = it }
+        bindSwitch(R.id.sw_santo, prefs.showSanto) { prefs.showSanto = it }
 
         requireViewById<Button>(R.id.btn_perm).setOnClickListener { askPermission() }
         requireViewById<Button>(R.id.btn_open).setOnClickListener {
@@ -72,6 +74,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         refreshPermissionUi()
+        fillWidgets()
         fillCalendars()
         refreshWidgets()
     }
@@ -104,6 +107,52 @@ class MainActivity : Activity() {
         refreshWidgets()
     }
 
+    /** Un selector de vista por cada widget colocado. */
+    private fun fillWidgets() {
+        val box = requireViewById<LinearLayout>(R.id.ll_widgets)
+        box.removeAllViews()
+        val ids = AppWidgetManager.getInstance(this)
+            .getAppWidgetIds(ComponentName(this, CalendarWidgetProvider::class.java))
+        if (ids.isEmpty()) {
+            box.addView(TextView(this).apply {
+                text = "Aún no has añadido ningún widget."
+                textSize = 13f
+            })
+            return
+        }
+        ids.forEachIndexed { index, id ->
+            box.addView(TextView(this).apply {
+                text = "Widget ${index + 1}"
+                textSize = 14f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setPadding(0, if (index == 0) 0 else 24, 0, 4)
+            })
+            val group = RadioGroup(this)
+            box.addView(group)
+            fillStyleGroup(group, prefs.styleFor(id)) { prefs.setStyle(id, it) }
+        }
+    }
+
+    private fun fillStyleGroup(group: RadioGroup, current: String, onSet: (String) -> Unit) {
+        group.removeAllViews()
+        group.setOnCheckedChangeListener(null)
+        val map = HashMap<Int, String>()
+        for (style in Prefs.STYLES) {
+            val rb = RadioButton(this)
+            rb.id = View.generateViewId()
+            rb.text = Prefs.styleName(style)
+            group.addView(rb)
+            map[rb.id] = style
+            if (style == current) group.check(rb.id)
+        }
+        group.setOnCheckedChangeListener { _, id ->
+            map[id]?.let {
+                onSet(it)
+                refreshWidgets()
+            }
+        }
+    }
+
     private fun fillCalendars() {
         val box = requireViewById<LinearLayout>(R.id.ll_calendars)
         box.removeAllViews()
@@ -116,16 +165,15 @@ class MainActivity : Activity() {
             })
             return
         }
-        val hidden = prefs.hiddenCalendars
         for (cal in cals) {
             val cb = CheckBox(this)
-            cb.text = if (cal.account.isNotBlank() && cal.account != cal.name) "${cal.name}  ·  ${cal.account}" else cal.name
-            cb.isChecked = !hidden.contains(cal.id.toString())
+            val acc = if (cal.account.isNotBlank() && cal.account != cal.name) "  ·  ${cal.account}" else ""
+            val hidden = if (cal.visible) "" else "  (oculto)"
+            cb.text = "${cal.name}$acc$hidden"
+            cb.isChecked = prefs.calendarEnabled(cal.id, cal.visible)
             cb.buttonTintList = ColorStateList.valueOf(cal.color)
             cb.setOnCheckedChangeListener { _, checked ->
-                val set = prefs.hiddenCalendars.toMutableSet()
-                if (checked) set.remove(cal.id.toString()) else set.add(cal.id.toString())
-                prefs.hiddenCalendars = set
+                prefs.setCalendarEnabled(cal.id, checked)
                 refreshWidgets()
             }
             box.addView(cb)
@@ -159,8 +207,6 @@ class MainActivity : Activity() {
     }
 
     private fun refreshWidgets() = WidgetRenderer.updateAll(this)
-
-    // ---- enlaces de controles ----
 
     private fun bindRadio(groupId: Int, map: Map<Int, String>, current: String, onSet: (String) -> Unit) {
         val g = requireViewById<RadioGroup>(groupId)

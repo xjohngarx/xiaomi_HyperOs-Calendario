@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/img_light"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/img_dark"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <FrameLayout
+            android:id="@+id/z_h"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_d0"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_d1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_d2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_d3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_d4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_d5"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_d6"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_e0"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_e1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_e2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_e3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_e4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_e5"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_e6"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/z_e7"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_gravity="top|start"
+            android:visibility="gone" />
+    </FrameLayout>
+</FrameLayout>

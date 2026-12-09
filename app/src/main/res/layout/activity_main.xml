@@ -75,9 +75,23 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="En el widget: toca la cabecera o un evento para abrir el Calendario de Xiaomi. Toca la píldora «Hoy / Semana» para cambiar de vista. Mantén pulsado para cambiar el tamaño."
+                android:text="Toca la fecha, un día o un evento para abrirlo en el Calendario de Xiaomi. Mantén pulsado el widget para cambiar su tamaño."
                 android:textColor="@color/text_sub"
                 android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Tus widgets -->
+        <LinearLayout style="@style/Section">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Tus widgets" />
+
+            <LinearLayout
+                android:id="@+id/ll_widgets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
         </LinearLayout>
 
         <!-- Vista -->
@@ -85,28 +99,13 @@
 
             <TextView
                 style="@style/SectionTitle"
-                android:text="Vista por defecto" />
+                android:text="Vista para widgets nuevos" />
 
             <RadioGroup
-                android:id="@+id/rg_mode"
+                android:id="@+id/rg_default"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <RadioButton
-                    android:id="@+id/md_day"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Diaria" />
-
-                <RadioButton
-                    android:id="@+id/md_week"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Semanal" />
-            </RadioGroup>
+                android:orientation="vertical" />
 
             <TextView
                 style="@style/SectionTitle"
@@ -133,11 +132,12 @@
             </RadioGroup>
 
             <Switch
-                android:id="@+id/sw_strip"
+                android:id="@+id/sw_header_toggle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Mostrar fila de días en vista semanal" />
+                android:minHeight="44dp"
+                android:text="Tocar la fecha del widget cambia de vista (si no, abre el calendario)" />
         </LinearLayout>
 
         <!-- Aspecto -->
@@ -284,12 +284,49 @@
                 android:text="Al tocar un evento, abrir el evento (si no, el día)" />
         </LinearLayout>
 
+        <!-- Festivos -->
+        <LinearLayout style="@style/Section">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Festivos y santos" />
+
+            <Switch
+                android:id="@+id/sw_holidays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:text="Festivos de España y Comunidad de Madrid" />
+
+            <Switch
+                android:id="@+id/sw_capital"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:text="Añadir festivos locales de Madrid capital (San Isidro, Almudena)" />
+
+            <Switch
+                android:id="@+id/sw_santo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:text="Mostrar el santo del día" />
+        </LinearLayout>
+
         <!-- Calendarios -->
         <LinearLayout style="@style/Section">
 
             <TextView
                 style="@style/SectionTitle"
                 android:text="Calendarios que se muestran" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="Incluye los calendarios ocultos del sistema: si Xiaomi guarda ahí festivos o santos, puedes activarlos."
+                android:textColor="@color/text_sub"
+                android:textSize="13sp" />
 
             <LinearLayout
                 android:id="@+id/ll_calendars"

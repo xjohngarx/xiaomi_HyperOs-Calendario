@@ -18,17 +18,17 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="MARTES"
-            android:textColor="#FF3482FF"
-            android:textSize="11sp"
+            android:text="Miércoles"
+            android:textColor="#FF4D94FF"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="8 dic"
-            android:textColor="#E6000000"
-            android:textSize="30sp"
+            android:text="9"
+            android:textColor="@color/w_text"
+            android:textSize="40sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -54,7 +54,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Reunión de equipo"
-                    android:textColor="#E6000000"
+                    android:textColor="@color/w_text"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -62,7 +62,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="10:00 – 11:00"
-                    android:textColor="#8C000000"
+                    android:textColor="@color/w_sub"
                     android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>

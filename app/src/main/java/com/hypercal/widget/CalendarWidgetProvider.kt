@@ -32,7 +32,7 @@ class CalendarWidgetProvider : AppWidgetProvider() {
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         val prefs = Prefs(context)
-        appWidgetIds.forEach { prefs.clearMode(it) }
+        appWidgetIds.forEach { prefs.clearStyle(it) }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -41,7 +41,7 @@ class CalendarWidgetProvider : AppWidgetProvider() {
             WidgetRenderer.ACTION_TOGGLE -> {
                 val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
                 if (id != AppWidgetManager.INVALID_APPWIDGET_ID) {
-                    Prefs(context).toggleMode(id)
+                    Prefs(context).cycleStyle(id)
                     WidgetRenderer.updateAll(context)
                 }
             }

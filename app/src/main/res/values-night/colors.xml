@@ -3,4 +3,7 @@
     <color name="card">#FF1F1F1F</color>
     <color name="text_sub">#99FFFFFF</color>
     <color name="accent">#FF4D94FF</color>
+    <color name="w_bg">#FF262626</color>
+    <color name="w_text">#F0FFFFFF</color>
+    <color name="w_sub">#8CFFFFFF</color>
 </resources>

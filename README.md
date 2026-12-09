@@ -4,16 +4,15 @@ Widget 2×2 redimensionable para Android que lee los eventos del **Calendario de
 
 ## Qué hace
 
-- **Vista diaria**: día de la semana, fecha grande y la lista de eventos de hoy (con «Ahora · hasta 11:00» en el evento en curso).
-- **Vista semanal**: «SEMANA 50», el rango de días, una fila L-M-X-J-V-S-D con el día de hoy marcado y puntos en los días con eventos, y la lista de la semana.
-- **Cambio rápido**: toca la píldora «Hoy / Semana» del widget para cambiar de vista. Cada widget recuerda su vista, así que puedes tener uno diario y otro semanal.
-- **Al pulsar**: la cabecera abre el Calendario de Xiaomi en hoy, un día de la fila abre ese día y un evento abre el evento.
-- **Redimensionable**: empieza en 2×2 y puedes estirarlo; la lista se desplaza.
-- **Se actualiza solo** al crear o editar eventos, a medianoche y cuando empieza o termina un evento.
-
-## Ajustes (abre la app «Calendario Widget»)
-
-Vista por defecto · semana natural o próximos 7 días · fila de días sí/no · tema Auto/Claro/Oscuro · color de acento (azul HyperOS, el color del sistema según el fondo de pantalla, naranja, rojo, verde, morado) · opacidad del fondo · tamaño del texto · mostrar eventos terminados · eventos de todo el día · ubicación · abrir evento o día · qué calendarios se muestran.
+- **4 vistas**, que eliges al añadir cada widget (o luego desde la app):
+  - **Diaria**: fecha grande, santo o festivo de hoy y los próximos eventos.
+  - **Semanal · Agenda**: eventos de la semana agrupados por día.
+  - **Semanal · Solo días**: la semana grande, con puntos en los días con eventos.
+  - **Semanal · Hoy + semana**: fecha, próximo evento y la semana en puntos.
+- **Se adapta al tamaño**: 2×2, 4×2 (fecha a la izquierda) o más alto (más eventos).
+- **Festivos de España y de la Comunidad de Madrid** (oficiales de 2026 y 2027) en rojo, y **santo del día**.
+- **Al pulsar** abre el Calendario de Xiaomi: la fecha abre hoy, un día abre ese día y un evento abre el evento.
+- Tema claro/oscuro automático, color de acento, opacidad y tamaño de texto ajustables.
 
 ## Cómo conseguir el APK
 

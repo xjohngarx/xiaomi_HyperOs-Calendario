@@ -3,7 +3,7 @@ package com.hypercal.widget
 import android.content.Context
 import android.content.SharedPreferences
 
-/** Ajustes del widget (compartidos por todos los widgets, salvo el modo, que es por widget). */
+/** Ajustes. La vista es por widget; el resto se comparte. */
 class Prefs(context: Context) {
 
     private val sp: SharedPreferences =
@@ -24,20 +24,18 @@ class Prefs(context: Context) {
         get() = str("accent", "hyperos")
         set(v) = putStr("accent", v)
 
-    /** Opacidad del fondo, 0..100 */
     var opacity: Int
         get() = sp.getInt("opacity", 100)
         set(v) = putInt("opacity", v)
 
-    /** Escala de texto en %, 80..140 */
     var textScale: Int
         get() = sp.getInt("text_scale", 100)
         set(v) = putInt("text_scale", v)
 
-    /** day | week */
-    var defaultMode: String
-        get() = str("default_mode", MODE_DAY)
-        set(v) = putStr("default_mode", v)
+    /** Vista para widgets nuevos. */
+    var defaultStyle: String
+        get() = str("default_style", STYLE_DAY)
+        set(v) = putStr("default_style", v)
 
     /** calendar (lunes a domingo) | rolling (hoy + 6 días) */
     var weekType: String
@@ -53,38 +51,66 @@ class Prefs(context: Context) {
         set(v) = putBool("show_all_day", v)
 
     var showLocation: Boolean
-        get() = sp.getBoolean("show_location", true)
+        get() = sp.getBoolean("show_location", false)
         set(v) = putBool("show_location", v)
 
-    var showWeekStrip: Boolean
-        get() = sp.getBoolean("show_week_strip", true)
-        set(v) = putBool("show_week_strip", v)
-
-    /** Al pulsar un evento: abrir el evento (true) o el día (false). */
     var openEvent: Boolean
         get() = sp.getBoolean("open_event", true)
         set(v) = putBool("open_event", v)
 
-    var hiddenCalendars: Set<String>
-        get() = sp.getStringSet("hidden_calendars", emptySet())?.toSet() ?: emptySet()
-        set(v) = sp.edit().putStringSet("hidden_calendars", v.toSet()).apply()
+    var showHolidays: Boolean
+        get() = sp.getBoolean("show_holidays", true)
+        set(v) = putBool("show_holidays", v)
 
-    fun modeFor(widgetId: Int): String = str("mode_$widgetId", defaultMode)
+    var madridCapital: Boolean
+        get() = sp.getBoolean("madrid_capital", false)
+        set(v) = putBool("madrid_capital", v)
 
-    fun toggleMode(widgetId: Int) {
-        putStr("mode_$widgetId", if (modeFor(widgetId) == MODE_WEEK) MODE_DAY else MODE_WEEK)
+    var showSanto: Boolean
+        get() = sp.getBoolean("show_santo", true)
+        set(v) = putBool("show_santo", v)
+
+    /** Tocar la cabecera cambia de vista en lugar de abrir el calendario. */
+    var headerToggles: Boolean
+        get() = sp.getBoolean("header_toggles", false)
+        set(v) = putBool("header_toggles", v)
+
+    /** Calendarios: por defecto se muestran los que el sistema marca como visibles. */
+    fun calendarEnabled(id: Long, visibleByDefault: Boolean): Boolean =
+        sp.getBoolean("cal_$id", visibleByDefault)
+
+    fun setCalendarEnabled(id: Long, enabled: Boolean) = putBool("cal_$id", enabled)
+
+    fun styleFor(widgetId: Int): String = str("style_$widgetId", defaultStyle)
+
+    fun setStyle(widgetId: Int, style: String) = putStr("style_$widgetId", style)
+
+    fun cycleStyle(widgetId: Int) {
+        val i = STYLES.indexOf(styleFor(widgetId))
+        setStyle(widgetId, STYLES[(i + 1).mod(STYLES.size)])
     }
 
-    fun clearMode(widgetId: Int) = sp.edit().remove("mode_$widgetId").apply()
-
-    fun clearAllModes() {
-        val e = sp.edit()
-        sp.all.keys.filter { it.startsWith("mode_") }.forEach { e.remove(it) }
-        e.apply()
-    }
+    fun clearStyle(widgetId: Int) = sp.edit().remove("style_$widgetId").apply()
 
     companion object {
-        const val MODE_DAY = "day"
-        const val MODE_WEEK = "week"
+        const val STYLE_DAY = Styles.DAY
+        const val STYLE_AGENDA = Styles.AGENDA
+        const val STYLE_DAYS = Styles.DAYS
+        const val STYLE_COMPACT = Styles.COMPACT
+        val STYLES = listOf(STYLE_DAY, STYLE_AGENDA, STYLE_DAYS, STYLE_COMPACT)
+
+        fun styleName(s: String) = when (s) {
+            STYLE_AGENDA -> "Semanal · Agenda"
+            STYLE_DAYS -> "Semanal · Solo días"
+            STYLE_COMPACT -> "Semanal · Hoy + semana"
+            else -> "Diaria"
+        }
+
+        fun styleDesc(s: String) = when (s) {
+            STYLE_AGENDA -> "Próximos eventos de la semana agrupados por día"
+            STYLE_DAYS -> "La semana grande y despejada, con puntos en los días con eventos"
+            STYLE_COMPACT -> "Fecha grande y próximo evento, con la semana en puntos"
+            else -> "Fecha grande, santo o festivo, y los próximos eventos"
+        }
     }
 }
